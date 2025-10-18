@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Salário Moderno</title>
+
+<!-- Bibliotecas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Link para CSS externo -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- novo cabeçalho -->
+<div class="site-header" role="banner">
+  <div class="brand" aria-hidden="false">
+    <div class="logo" aria-hidden="true">💼</div>
+    <div>
+      <h1>Controle de Salário</h1>
+      <div class="subtitle">Organize seus gastos — simples, rápido e visual</div>
+    </div>
+  </div>
+
+  <div class="header-actions" aria-hidden="false">
+    <div class="header-saldo" id="header-saldo">Saldo: R$ 0,00</div>
+    <button id="toggleTheme" class="btn-secondary" type="button" aria-pressed="false">Modo Escuro</button>
+    <button id="btnHelp" class="btn-primary" type="button">Ajuda</button>
+  </div>
+</div>
+
+<h1>💰 Controle de Salário</h1>
+
+<!-- Salário -->
+<div class="card">
+  <h2>Salário Fixo</h2>
+  <div class="input-row">
+    <input type="number" id="salario" placeholder="Digite seu salário" aria-label="salário">
+    <button id="btnSalvarSalario" class="btn-primary" type="button">Salvar</button>
+  </div>
+  <div class="saldo" id="saldo">R$ 0.00</div>
+
+  <!-- barra de progresso do orçamento -->
+  <div class="progress" aria-hidden="false" aria-live="polite">
+    <div id="progresso" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</div>
+  </div>
+</div>
+
+<!-- Registrar gasto -->
+<div class="card">
+  <h2>Registrar Gasto</h2>
+  <input type="text" id="descricao" placeholder="Descrição do gasto" aria-label="descrição do gasto">
+  <input type="number" id="valor" placeholder="Valor" aria-label="valor do gasto">
+  <select id="categoria" aria-label="categoria">
+    <option value="Alimentação">Alimentação</option>
+    <option value="Transporte">Transporte</option>
+    <option value="Lazer">Lazer</option>
+    <option value="Contas">Contas</option>
+    <option value="Outros">Outros</option>
+  </select>
+  <button id="btnRegistrar" class="btn-primary" type="button">Registrar Gasto</button>
+</div>
+
+<!-- Lista de gastos -->
+<div class="card">
+  <h2>Gastos</h2>
+  <ul id="listaGastos"></ul>
+  <button id="btnProximo" class="btn-next" type="button">Próximo Mês (Gerar PDF)</button>
+</div>
+
+<!-- Gráfico -->
+<div class="card">
+  <h2>Gastos por Categoria</h2>
+  <canvas id="grafico"></canvas>
+</div>
+
+<!-- Resumo e ações -->
+<div class="card">
+  <h2>Resumo & Ações</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <input id="search" type="text" placeholder="Buscar descrição..." aria-label="buscar descrição" style="flex:1;min-width:160px;">
+    <select id="filter-categoria" aria-label="Filtrar por categoria" style="width:160px;">
+      <option value="">Todas</option>
+      <option value="Alimentação">Alimentação</option>
+      <option value="Transporte">Transporte</option>
+      <option value="Lazer">Lazer</option>
+      <option value="Contas">Contas</option>
+      <option value="Outros">Outros</option>
+    </select>
+    <button id="btnExportCSV" class="btn-primary" type="button">Exportar CSV</button>
+    <button id="btnDownloadChart" class="btn-next" type="button">Baixar Gráfico</button>
+  </div>
+  <div id="resumoCategorias" style="margin-top:12px;"></div>
+</div>
+
+<!-- Modal de edição -->
+<div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal" role="document" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">Editar Gasto</h3>
+    <label for="edit-descricao" class="sr-only">Descrição</label>
+    <input id="edit-descricao" type="text" placeholder="Descrição do gasto" aria-label="Descrição do gasto">
+    <div class="row">
+      <input id="edit-valor" type="number" placeholder="Valor" aria-label="Valor do gasto">
+      <select id="edit-categoria" aria-label="Categoria do gasto">
+        <option>Alimentação</option><option>Transporte</option><option>Lazer</option><option>Contas</option><option>Outros</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button id="btnCancelEdit" class="btn-cancel" type="button">Cancelar</button>
+      <button id="btnSaveEdit" class="btn-primary" type="button">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Link para JS externo -->
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -352,4 +352,362 @@ body.dark .progress-bar {
   color: #111;
 }
 
+<<<<<<< HEAD
+=======
+/* ...existing styles... */
+/* Reset e geral */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background: #f0f4ff;
+  padding: 15px;
+}
+
+h1, h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+/* Inputs e botões */
+input, select, button {
+  padding: 12px;
+  margin: 5px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background: #4CAF50;
+}
+
+.btn-next {
+  background: #ff9800;
+}
+
+.btn-secondary {
+  background: #6c757d;
+}
+
+body.dark .btn-secondary {
+  background: #4a5568;
+}
+
+button.edit {
+  background: #2196F3;
+}
+
+button.delete {
+  background: #f44336;
+}
+
+/* Saldo */
+.saldo {
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Lista de gastos */
+ul {
+  list-style: none;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.gasto-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.gasto-buttons {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.categoria-label {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-top: 3px;
+  color: #333;
+  font-weight: bold;
+}
+
+.categoria-Alimentação {
+  background: #c8e6c9;
+}
+
+.categoria-Transporte {
+  background: #bbdefb;
+}
+
+.categoria-Lazer {
+  background: #ffe0b2;
+}
+
+.categoria-Contas {
+  background: #f8bbd0;
+}
+
+.categoria-Outros {
+  background: #d7ccc8;
+}
+
+/* Gráfico */
+#grafico {
+  max-width: 100%;
+  margin-top: 20px;
+}
+
+/* Progresso */
+.progress {
+  background: #eceff1;
+  border-radius: 12px;
+  height: 18px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #4CAF50;
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 18px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* Toast */
+#toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.toast {
+  background: #222;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* foco acessível */
+button:focus, input:focus, select:focus {
+  outline: 3px solid rgba(33, 150, 243, 0.25);
+  outline-offset: 2px;
+}
+
+/* responsividade pequena */
+@media (max-width: 480px) {
+  .input-row {
+    flex-direction: column;
+  }
+  .input-row button {
+    width: 100%;
+  }
+}
+
+/* modal de edição (UI melhor, substitui prompt()) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  width: min(520px, 95%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  padding: 18px;
+}
+
+.modal h3 {
+  margin: 0 0 10px;
+}
+
+.modal .row {
+  display: flex;
+  gap: 10px;
+}
+
+.modal input, .modal select {
+  width: 100%;
+  margin: 6px 0;
+}
+
+.modal .modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.modal .btn-cancel {
+  background: #9e9e9e;
+}
+
+.modal-backdrop.show {
+  display: flex;
+}
+
+/* cabeçalho melhorado */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand .logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: linear-gradient(135deg, #4CAF50, #2e7d32);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(46, 125, 50, 0.12);
+}
+
+.brand h1 {
+  font-size: 20px;
+  margin: 0;
+  color: #1f2937;
+}
+
+.brand .subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #556;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-saldo {
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+#toggleTheme {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+#btnHelp {
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+/* tema escuro (aplicável via class "dark" no body) */
+body.dark {
+  background: #0f1724;
+  color: #e6eef8;
+}
+
+body.dark .card {
+  background: #0b1220;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+  color: #e6eef8;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+body.dark .saldo, body.dark .header-saldo {
+  color: #b7f5c7;
+}
+
+body.dark input, body.dark select {
+  background: #0b1220;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #e6eef8;
+}
+
+body.dark .progress {
+  background: #061123;
+}
+
+body.dark .progress-bar {
+  color: #111;
+}
+
+>>>>>>> 5fb5ff2 (adição de horario do registro)
 /* ...existing styles... */

@@ -83,6 +83,7 @@ function normalizeCategory(cat) {
 }
 
 // ✅ Agora com exibição de datas
+// ✅ Agora com exibição de datas
 function adicionarGastoNaLista(gasto, index) {
   const li = document.createElement('li');
   li.dataset.index = index;
@@ -96,6 +97,14 @@ function adicionarGastoNaLista(gasto, index) {
   catLabel.textContent = `[${gasto.categoria}]`;
   descricao.appendChild(catLabel);
   info.appendChild(descricao);
+
+  // 🗓️ Exibir data de registro
+  const dataEl = document.createElement('div');
+  dataEl.style.fontSize = '12px';
+  dataEl.style.color = '#666';
+  const dataLocal = new Date(gasto.data).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  dataEl.textContent = `Registrado em: ${dataLocal}`;
+  info.appendChild(dataEl);
 
   // 🗓️ Exibir data de registro
   const dataEl = document.createElement('div');
@@ -221,6 +230,7 @@ function atualizarGrafico() {
   if (chart) chart.destroy();
   chart = new Chart(ctx, { type: 'bar', data: { labels: categorias, datasets: [{ label: 'Gastos', data: valores, backgroundColor: ['#a5d6a7', '#90caf9', '#ffcc80', '#f48fb1', '#bcaaa4'] }] }, options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
   atualizarResumo();
+  atualizarResumo();
 }
 
 function toggleTheme() {
@@ -252,6 +262,8 @@ function exportarCSV() {
     showToast('Nenhum gasto para exportar!');
     return;
   }
+  const headers = 'Descrição,Valor,Categoria,Data\\n';
+  const rows = gastos.map(g => `${g.descricao},${g.valor},${g.categoria},${new Date(g.data).toLocaleDateString('pt-BR')}`).join('\\n');
   const headers = 'Descrição,Valor,Categoria,Data\\n';
   const rows = gastos.map(g => `${g.descricao},${g.valor},${g.categoria},${new Date(g.data).toLocaleDateString('pt-BR')}`).join('\\n');
   const csvContent = headers + rows;
@@ -304,6 +316,7 @@ function baixarGrafico() {
 }
 
 // ligar listeners
+// ligar listeners
 document.addEventListener('DOMContentLoaded', () => {
   const sBtn = document.getElementById('btnSalvarSalario');
   if (sBtn) sBtn.addEventListener('click', definirSalario);
@@ -315,6 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (valorInput) valorInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') registrarGasto(); });
   btnSaveEdit.addEventListener('click', saveEdit);
   btnCancelEdit.addEventListener('click', closeEditModal);
+  modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeEditModal(); });
   modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeEditModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEditModal(); });
   const toggle = document.getElementById('toggleTheme');
@@ -332,3 +346,4 @@ document.addEventListener('DOMContentLoaded', () => {
   applySavedTheme();
   carregarDados();
 });
+
